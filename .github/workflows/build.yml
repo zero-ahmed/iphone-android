@@ -1,0 +1,51 @@
+name: Build iphone-android
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android || true
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git python3 make gcc clang lld llvm curl unzip xxd perl rustup pkg-config \
+            flex bison bc libssl-dev libelf-dev libusb-1.0-0-dev cpio lz4 file \
+            e2fsprogs erofs-utils mkbootimg irecovery usbutils meson ninja-build \
+            python3-venv netcat-openbsd sudo zip iproute2 autoconf automake libtool \
+            libplist-dev gcc-aarch64-linux-gnu libc6-dev-arm64-cross
+
+      - name: Step 1 - Setup Linux
+        run: sh steps/1-setup-linux.sh
+
+      - name: Step 2 - Get Apple files
+        run: sh steps/2-get-apple-files.sh
+
+      - name: Step 3 - Build
+        run: sh steps/3-build.sh
+
+      - name: Step 4 - Get Android
+        run: sh steps/4-get-android.sh
+
+      - name: Upload build outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-android-build
+          path: |
+            out/
+            apple/
+            bin/
+            remote_boot/
+          if-no-files-found: warn
+          retention-days: 7
