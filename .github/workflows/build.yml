@@ -45,7 +45,9 @@ jobs:
         run: sh steps/2-get-apple-files.sh
 
       - name: Step 3 - Build
-        run: sh steps/3-build.sh
+        run: |
+          unset ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT
+          sh steps/3-build.sh
 
       - name: Step 4 - Get Android
         run: sh steps/4-get-android.sh
