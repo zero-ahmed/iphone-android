@@ -9,4 +9,4 @@ vendor /vendor erofs ro wait,logical,first_stage_mount,slotselect
 vendor_dlkm /vendor_dlkm erofs ro wait,logical,first_stage_mount,slotselect
 odm_dlkm /odm_dlkm erofs ro wait,logical,first_stage_mount,slotselect
 system_dlkm /system_dlkm erofs ro wait,logical,first_stage_mount,slotselect
-/dev/block/zram0 none swap defaults zramsize=50%
+/dev/block/zram0 none swap defaults zramsize=100%,zram_comp_algorithm=lz4

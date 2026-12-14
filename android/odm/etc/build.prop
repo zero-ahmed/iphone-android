@@ -2,3 +2,15 @@ ro.adb.secure=0
 ro.secure=0
 persist.sys.usb.config=adb
 ro.setupwizard.mode=DISABLED
+
+# Performance & 2GB RAM optimizations
+ro.config.low_ram=true
+dalvik.vm.heapgrowthlimit=128m
+dalvik.vm.heapsize=256m
+ro.lmk.use_psi=true
+debug.sf.hw=1
+debug.egl.hw=1
+debug.sf.latch_unsignaled=1
+persist.sys.ui.hw=true
+profiler.force_disable_err_rpt=1
+profiler.force_disable_ulog=1

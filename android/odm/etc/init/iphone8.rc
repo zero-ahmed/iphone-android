@@ -24,6 +24,7 @@ on post-fs-data
     exec u:r:su:s0 root root -- /odm/bin/ip8gbm.sh
     exec u:r:su:s0 root root -- /odm/bin/ip8bat.sh
     exec u:r:su:s0 root root -- /odm/bin/ip8gpu.sh
+    exec u:r:su:s0 root root -- /odm/bin/ip8swap.sh
 
 service ip8cam /odm/bin/ip8cam.sh
     user root
@@ -34,3 +35,26 @@ service ip8cam /odm/bin/ip8cam.sh
 
 on property:sys.boot_completed=1
     start ip8cam
+    exec u:r:su:s0 root root -- /system/bin/settings put global window_animation_scale 0
+    exec u:r:su:s0 root root -- /system/bin/settings put global transition_animation_scale 0
+    exec u:r:su:s0 root root -- /system/bin/settings put global animator_duration_scale 0
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.wallpaper.livepicker
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.dreams.basic
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.dreams.phototable
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.egg
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.printspooler
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.bips
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.quicksearchbox
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.tts
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.google.android.tts
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.talkback
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.google.android.marvin.talkback
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.companiondevicemanager
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.managedprovisioning
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.traceur
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.dynsystem
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.sharedstoragebackup
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.bookmarkprovider
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.google.android.as
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.android.adservices.api
+    exec u:r:su:s0 root root -- /system/bin/pm disable-user --user 0 com.google.android.adservices.api
